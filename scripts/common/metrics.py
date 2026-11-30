@@ -27,4 +27,8 @@ def qini_curve(y_true, uplift, treatment):
 def qini_auc_score(y_true, uplift, treatment):
     """Площадь под Qini-кривой (нормированная)."""
     fractions, qini = qini_curve(y_true, uplift, treatment)
-    return np.trapz(qini, fractions)
+    # Поддержка и нового (>=2.0), и старого (<2.0) NumPy
+    if hasattr(np, 'trapezoid'):
+        return np.trapezoid(qini, fractions)
+    else:
+        return np.trapz(qini, fractions)
